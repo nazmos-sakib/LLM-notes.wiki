@@ -151,3 +151,150 @@ AutoModelForZeroShotObjectDetection
 So for Android, you might want:
 
 * a smaller object detection model (e.g. MobileNet, YOLO-lite)
+
+Great — you’re looking at exactly the right things 👍 Let’s clear both questions.
+
+---
+
+# 🧠 What is `.pt` and how do you use it on Android?
+
+### `.pt` = PyTorch model
+
+* Native format for PyTorch
+* Not directly usable in Android apps
+
+---
+
+## ❗ Problem
+
+Android doesn’t understand `.pt` directly unless you use:
+
+* PyTorch Mobile
+
+BUT…
+
+👉 Most Android apps use:
+
+* TensorFlow Lite (`.tflite`)
+
+---
+
+# 🔄 So what do you do?
+
+You need to **convert the model**
+
+---
+
+## ✅ Recommended path (best for Android)
+
+### Step 1: Start with `.pt`
+
+```text
+yolov8n.pt
+```
+
+### Step 2: Convert to `.tflite`
+
+Using Ultralytics:
+
+```bash id="r1c0b1"
+pip install ultralytics
+```
+
+```python id="n9q8c2"
+from ultralytics import YOLO
+
+model = YOLO("yolov8n.pt")
+model.export(format="tflite")
+```
+
+👉 This generates:
+
+```text
+yolov8n.tflite
+```
+
+---
+
+## ✅ Step 3: Use in Android
+
+Then in Android:
+
+* Load `.tflite` model
+* Run inference using TensorFlow Lite
+
+---
+
+# ⚙️ Alternative (less common)
+
+You *could* stay in PyTorch:
+
+### Convert to TorchScript:
+
+```python id="v0s7kd"
+model.export(format="torchscript")
+```
+
+Then use:
+
+* PyTorch Mobile
+
+👉 But:
+
+* harder setup
+* less Android ecosystem support
+
+---
+
+# 🧠 Which should YOU choose?
+
+👉 For Android:
+
+### ✅ Best choice:
+
+* Convert → `.tflite`
+* Use TensorFlow Lite
+
+### ❌ Avoid:
+
+* trying to use `.pt` directly
+* converting complex Hugging Face models
+
+---
+
+# ⚠️ Important detail
+
+After conversion, you may get:
+
+* `yolov8n.tflite`
+* sometimes **quantized versions** (smaller + faster)
+
+Example:
+
+* `yolov8n_int8.tflite` (best for mobile)
+
+---
+
+# 🎯 Final answers
+
+### ❓ Is `yolov8n.pt` nano?
+
+👉 Yes ✔️ (perfect choice)
+
+### ❓ Can Android use `.pt`?
+
+👉 Not directly (unless PyTorch Mobile)
+
+### ❓ What should you do?
+
+👉 Convert `.pt` → `.tflite` and use TensorFlow Lite
+
+---
+
+# 🚀 If you want next step
+
+I can show you:
+
+* full **conversion + Android integration**
+* or give you a **minimal working Android example**
+
