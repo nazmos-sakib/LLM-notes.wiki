@@ -38,3 +38,69 @@ python -m pip install tensorflow
 python -m pip install tensorflow-metal     # for GPU acceleration
 pip install tensorflow-macos==2.16.2 tensorflow-metal
 ```
+
+ 
+
+### ✅ Export installed packages
+
+Activate your virtual environment, then run:
+
+```bash
+pip freeze > requirements.txt
+```
+
+This creates a file listing **all installed packages + exact versions**.
+
+---
+
+### ✅ Recreate on another machine
+
+On the new computer:
+
+1. Create a fresh virtual environment:
+
+```bash
+python -m venv venv
+```
+
+2. Activate it:
+
+* Linux/macOS:
+
+```bash
+source venv/bin/activate
+```
+
+* Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+3. Install everything:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### ⚠️ Important notes
+
+* This ensures **same versions**, which is what you want for consistency.
+* It’s much faster and more reliable than copying the folder.
+* Works across machines and OSes (mostly — some OS-specific packages can differ).
+
+---
+
+### 🔍 Optional (cleaner list)
+
+If you want only the packages *you explicitly installed* (not dependencies), use:
+
+```bash
+pip list --format=freeze
+```
+
+But usually `pip freeze` is better for exact replication.
+
+---
