@@ -399,3 +399,13 @@ If your goal is:
 ---
 
 If you want, I can give you a **complete YOLOv8 NCNN Python implementation with bounding boxes + NMS**, so it behaves almost exactly like Ultralytics.
+
+---
+`demo.py`
+
+```python
+from  ultralytics import YOLO
+model = YOLO("yolov8n_ncnn_model/", task='detect') //folder 
+results = model("image.jpg")
+results[0].show()
+```
