@@ -186,7 +186,10 @@ this does not run as it yealds an error:
 SyntaxError: 'include_postprocess' is not a valid YOLO argumen
 ```
 
-other step:
+---
+
+# Other step:
+
 ```bash
 yolo export model=yolo26n.pt format=saved_model nms=True   
 ```
